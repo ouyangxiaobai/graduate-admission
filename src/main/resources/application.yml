@@ -1,0 +1,69 @@
+server:
+  address: 127.0.0.1
+  port: 8080
+spring:
+  encoding:
+    charset: UTF-8
+    enabled: true
+    force: true
+
+  datasource:
+    username: enroll_demo
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    url: jdbc:mysql://127.0.0.1:3306/enroll_demo?characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+
+
+      initial-size: 5
+      min-idle: 5
+      maxActive: 20
+
+      maxWait: 60000
+
+      timeBetweenEvictionRunsMillis: 60000
+
+      minEvictableIdleTimeMillis: 300000
+      validationQuery: SELECT 1
+      testWhileIdle: true
+      testOnBorrow: false
+      testOnReturn: false
+
+      poolPreparedStatements: true
+      maxPoolPreparedStatementPerConnectionSize: 20
+
+      filters: stat,slf4j
+
+      connectionProperties: druid.stat.mergeSql\=true;druid.stat.slowSqlMillis\=5000
+
+      web-stat-filter:
+        enabled: true
+        url-pattern: "/*"
+        exclusions: "*.js,*.gif,*.jpg,*.bmp,*.png,*.css,*.ico,/druid/*"
+
+      stat-view-servlet:
+        enabled: false
+      filter:
+        wall:
+          config:
+            multi-statement-allow: true
+
+  devtools:
+    restart:
+      enabled: true
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+  mapper-locations:
+    - classpath:mybatis/mapper/*.xml
+  type-aliases-package: org.enroll.pojo
+
+
+enroll:
+  login:
+    adminName: demo
+    adminPass: ${DEMO_ADMIN_PASSWORD}
